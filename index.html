@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0f766e" />
+    <meta
+      name="description"
+      content="PresensiKu — Sistem absensi siswa harian offline-first untuk guru dan wali kelas dengan rekap semester otomatis."
+    />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>PresensiKu — Buku Presensi Sekolah</title>
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('presensiku-theme');
+          var schemeMeta = document.querySelector('meta[name="color-scheme"]');
+          if (schemeMeta) {
+            schemeMeta.content = stored === 'light' || stored === 'dark' ? stored : 'light dark';
+          }
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = stored === 'dark' || ((!stored || stored === 'system') && prefersDark);
+          document.documentElement.classList.toggle('dark', isDark);
+          var themeMeta = document.querySelector('meta[name="theme-color"]');
+          if (themeMeta) {
+            themeMeta.content = isDark ? '#111315' : '#0f766e';
+          }
+          var fontScale = localStorage.getItem('presensiku-font-size');
+          if (fontScale === 'large') {
+            document.documentElement.classList.add('text-scale-large');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-stone-50 text-stone-900 antialiased dark:bg-[#111315] dark:text-stone-100">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
